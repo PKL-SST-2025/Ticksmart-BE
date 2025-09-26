@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "DELETE FROM event_attractions WHERE event_id = $1 AND attraction_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3133b5db52e9676d021b5a0c9b24f35cf898d3abfa55d64f13211218943a5b67"
+}

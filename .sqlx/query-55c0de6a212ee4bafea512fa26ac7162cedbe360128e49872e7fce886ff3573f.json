@@ -1,0 +1,76 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            s.id as seat_id,\n            s.seat_number,\n            s.pos_x,\n            s.pos_y,\n            es.status as \"status: _\",\n            es.ticket_tier_id,\n            tt.name as ticket_tier_name,\n            o.price\n        FROM event_seats es\n        JOIN seats s ON es.seat_id = s.id\n        JOIN ticket_tiers tt ON es.ticket_tier_id = tt.id\n        -- We need a representative offer to get the price.\n        -- This assumes one primary 'on_sale' offer per tier for display.\n        LEFT JOIN offers o ON tt.id = o.ticket_tier_id AND o.status = 'on_sale' AND o.access_code IS NULL\n        WHERE es.event_id = $1\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "seat_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "seat_number",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 2,
+        "name": "pos_x",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 3,
+        "name": "pos_y",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "seat_status",
+            "kind": {
+              "Enum": [
+                "available",
+                "locked",
+                "sold",
+                "unavailable"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "ticket_tier_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "ticket_tier_name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "price",
+        "type_info": "Numeric"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "55c0de6a212ee4bafea512fa26ac7162cedbe360128e49872e7fce886ff3573f"
+}

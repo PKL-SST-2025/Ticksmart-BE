@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        WITH event_price_range AS (\n            SELECT\n                tt.event_id,\n                MIN(o.price) as min_price,\n                MAX(o.price) as max_price\n            FROM offers o\n            JOIN ticket_tiers tt ON o.ticket_tier_id = tt.id\n            WHERE tt.event_id = (SELECT event_id FROM ticket_tiers WHERE id = $1)\n            GROUP BY tt.event_id\n        )\n        UPDATE events e\n        SET\n            price_min = epr.min_price,\n            price_max = epr.max_price\n        FROM event_price_range epr\n        WHERE e.id = epr.event_id;\n        ",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cdc3f32981fc77aaf9a6298c9c7981f2b2437cd24c8d9357a1f5e8af775db43d"
+}

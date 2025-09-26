@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE payments SET status = 'succeeded' WHERE stripe_payment_intent_id = $1 AND status = 'pending'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "b428199d79f7b63dfe3810272c7c497e429ff1596dddf7d914a39b7702090c3b"
+}

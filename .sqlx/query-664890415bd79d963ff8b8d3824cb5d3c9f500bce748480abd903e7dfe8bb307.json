@@ -1,0 +1,61 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "INSERT INTO seats (row_id, seat_number, pos_x, pos_y) VALUES ($1, $2, $3, $4) RETURNING *",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "row_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "seat_number",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "pos_x",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 4,
+        "name": "pos_y",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "width",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 6,
+        "name": "height",
+        "type_info": "Numeric"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Varchar",
+        "Numeric",
+        "Numeric"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "664890415bd79d963ff8b8d3824cb5d3c9f500bce748480abd903e7dfe8bb307"
+}

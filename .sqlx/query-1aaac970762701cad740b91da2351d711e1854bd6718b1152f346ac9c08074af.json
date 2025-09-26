@@ -1,0 +1,128 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        INSERT INTO events \n            (title, description, start_time, end_time, venue_id, segment_id, genre_id, sub_genre_id, organizer_id)\n        VALUES \n            ($1, $2, $3, $4, $5, $6, $7, $8, $9)\n        RETURNING \n            id, organizer_id, venue_id, segment_id, genre_id, sub_genre_id, title, \n            description, status AS \"status: _\", start_time, end_time, price_min, price_max, \n            created_at, last_updated\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "organizer_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "venue_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 3,
+        "name": "segment_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 4,
+        "name": "genre_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 5,
+        "name": "sub_genre_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "title",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 7,
+        "name": "description",
+        "type_info": "Text"
+      },
+      {
+        "ordinal": 8,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "event_status",
+            "kind": {
+              "Enum": [
+                "draft",
+                "published",
+                "cancelled",
+                "completed",
+                "on_sale",
+                "sold_out"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "start_time",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 10,
+        "name": "end_time",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 11,
+        "name": "price_min",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 12,
+        "name": "price_max",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 13,
+        "name": "created_at",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 14,
+        "name": "last_updated",
+        "type_info": "Timestamptz"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Varchar",
+        "Text",
+        "Timestamptz",
+        "Timestamptz",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      false
+    ]
+  },
+  "hash": "1aaac970762701cad740b91da2351d711e1854bd6718b1152f346ac9c08074af"
+}

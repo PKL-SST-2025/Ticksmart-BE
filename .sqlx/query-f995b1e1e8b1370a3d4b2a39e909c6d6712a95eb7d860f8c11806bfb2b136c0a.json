@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE offers SET quantity_sold = quantity_sold + $1\n                 WHERE id = $2 AND (quantity_for_sale - quantity_sold) >= $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Int4",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f995b1e1e8b1370a3d4b2a39e909c6d6712a95eb7d860f8c11806bfb2b136c0a"
+}

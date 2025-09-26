@@ -1,0 +1,101 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "\n        SELECT\n            o.id, o.ticket_tier_id, o.name, o.status AS \"status: _\", o.price, o.quantity_for_sale, \n            o.quantity_sold, o.sale_start_time, o.sale_end_time, o.min_per_order, \n            o.max_per_order, o.access_code\n        FROM offers o\n        JOIN ticket_tiers tt ON o.ticket_tier_id = tt.id\n        WHERE\n            tt.event_id = $1\n            AND o.status = 'on_sale'\n            AND o.access_code IS NULL -- Exclude presale offers\n            AND (o.sale_start_time IS NULL OR o.sale_start_time <= NOW())\n            AND (o.sale_end_time IS NULL OR o.sale_end_time > NOW())\n        ORDER BY o.price ASC\n        ",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 1,
+        "name": "ticket_tier_id",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 2,
+        "name": "name",
+        "type_info": "Varchar"
+      },
+      {
+        "ordinal": 3,
+        "name": "status: _",
+        "type_info": {
+          "Custom": {
+            "name": "offer_status",
+            "kind": {
+              "Enum": [
+                "scheduled",
+                "on_sale",
+                "paused",
+                "sold_out",
+                "ended"
+              ]
+            }
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "price",
+        "type_info": "Numeric"
+      },
+      {
+        "ordinal": 5,
+        "name": "quantity_for_sale",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 6,
+        "name": "quantity_sold",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 7,
+        "name": "sale_start_time",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 8,
+        "name": "sale_end_time",
+        "type_info": "Timestamptz"
+      },
+      {
+        "ordinal": 9,
+        "name": "min_per_order",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 10,
+        "name": "max_per_order",
+        "type_info": "Int4"
+      },
+      {
+        "ordinal": 11,
+        "name": "access_code",
+        "type_info": "Varchar"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "77796b5cfe78ebae99139fe74b7f53b515b192a762c3f491a532c41ff5861a90"
+}

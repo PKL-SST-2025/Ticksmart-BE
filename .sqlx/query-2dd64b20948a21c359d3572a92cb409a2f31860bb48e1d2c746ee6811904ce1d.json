@@ -1,0 +1,12 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "UPDATE event_seats\n         SET status = 'available', lock_expires_at = NULL\n         WHERE status = 'locked' AND lock_expires_at < NOW()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": []
+  },
+  "hash": "2dd64b20948a21c359d3572a92cb409a2f31860bb48e1d2c746ee6811904ce1d"
+}
